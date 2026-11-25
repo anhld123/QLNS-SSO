@@ -175,14 +175,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="QLNS.exe" size="7288832">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="QLNS.exe" size="7289344">
       <assemblyIdentity name="QLNS" version="1.0.0.54" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>79ISreseSA/lwc538206agTXAoKfv+FsiupeIugnsO8=</dsig:DigestValue>
+        <dsig:DigestValue>sVPeXqtjUYjGHOZp+3l1JMf5vnNdv7+U3QNXQcFs8uQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

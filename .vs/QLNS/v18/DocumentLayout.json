@@ -3,15 +3,15 @@
   "WorkspaceRootPath": "D:\\DucAnh\\VBSP-QLNS-SSO\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|d:\\ducanh\\vbsp-qlns-sso\\qlns\\modules\\modvar.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|solutionrelative:qlns\\modules\\modvar.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|D:\\DucAnh\\VBSP-QLNS-SSO\\qlns\\forms\\frmht_login.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
       "RelativeMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|solutionrelative:qlns\\forms\\frmht_login.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|d:\\ducanh\\vbsp-qlns-sso\\qlns\\class\\clshs_canbo.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "AbsoluteMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|d:\\ducanh\\vbsp-qlns-sso\\qlns\\modules\\modvar.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|solutionrelative:qlns\\modules\\modvar.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|D:\\DucAnh\\VBSP-QLNS-SSO\\qlns\\class\\clshs_canbo.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
       "RelativeMoniker": "D:0:0:{BB413C76-4CF6-4733-A991-C99A92C14714}|QLNS\\QLNS.vbproj|solutionrelative:qlns\\class\\clshs_canbo.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     }
   ],
@@ -36,7 +36,7 @@
         },
         {
           "DockedHeight": 50,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -52,7 +52,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "modVar.vb",
               "DocumentMoniker": "D:\\DucAnh\\VBSP-QLNS-SSO\\QLNS\\Modules\\modVar.vb",
               "RelativeDocumentMoniker": "QLNS\\Modules\\modVar.vb",
@@ -65,13 +65,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "frmHT_Login.vb",
               "DocumentMoniker": "D:\\DucAnh\\VBSP-QLNS-SSO\\QLNS\\Forms\\frmHT_Login.vb",
               "RelativeDocumentMoniker": "QLNS\\Forms\\frmHT_Login.vb",
               "ToolTip": "D:\\DucAnh\\VBSP-QLNS-SSO\\QLNS\\Forms\\frmHT_Login.vb",
               "RelativeToolTip": "QLNS\\Forms\\frmHT_Login.vb",
-              "ViewState": "AgIAAAgBAAAAAAAAAAAAAAkBAABJAAAAAAAAAA==",
+              "ViewState": "AgIAAHkAAAAAAAAAAADwv5AAAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
               "WhenOpened": "2026-09-22T07:24:30.489Z",
               "EditorCaption": ""

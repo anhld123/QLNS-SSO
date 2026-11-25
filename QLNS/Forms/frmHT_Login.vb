@@ -136,6 +136,20 @@ Public Class frmHT_Login
                                               Dim query As System.Collections.Specialized.NameValueCollection = HttpUtility.ParseQueryString(requestUrl.Query)
                                               Dim authorizationCode As String = query("code")
 
+                                              If String.IsNullOrWhiteSpace(authorizationCode) Then
+                                                  If Not Me.IsDisposed Then
+                                                      Me.Invoke(Sub()
+                                                                    If Not Me.IsDisposed Then
+                                                                        Me.Activate()
+                                                                        MessageBox.Show(Me, "Tài khoản hiện tại không có quyền truy cập (không có mã xác thực SSO)!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                                                                    End If
+                                                                End Sub)
+                                                  End If
+                                                  Return
+                                              End If
+
+                                              Await ExecuteSSOFlowAsync(authorizationCode)
+
                                               If Not String.IsNullOrEmpty(authorizationCode) Then
                                                   System.Diagnostics.Debug.WriteLine("code: " & authorizationCode)
 
