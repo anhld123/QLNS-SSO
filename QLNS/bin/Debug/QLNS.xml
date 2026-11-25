@@ -2619,6 +2619,11 @@ QLNS
  <param name="_connection"></param>
  <remarks></remarks>
 </member>
+<member name="F:QLNS.Globals.PosCode">
+ <summary>
+ KHai báo thêm biến cho SSO
+ </summary>
+</member>
 <member name="F:QLNS.Globals.UserVal">
  <summary>
  Biến lưu tên đăng nhập của thành viên đang thao tác chương trình
@@ -5223,9 +5228,15 @@ QLNS
 </member>
 <member name="M:QLNS.MainForm.Check_Permits">
  <summary>
- Hàm kiểm tra Quyền chung của thành viên được thao tác với các module chương trình
+ Hàm kiểm tra phân quyền động dựa trên danh sách mã code trả về từ API (Globals.Roles)
+ Các menu nào có mã code nằm trong Globals.Roles sẽ được bật (Visible = True / Enabled = True), 
+ các menu còn lại sẽ bị ẩn đi. Giữ nguyên toàn bộ code sự kiện click cũ.
  </summary>
- <remarks></remarks>
+</member>
+<member name="M:QLNS.MainForm.GetCodeByMenuName(System.String)">
+ <summary>
+ Hàm ánh xạ (Mapping) từ tên biến Menu trong Designer sang mã Code chuẩn từ API
+ </summary>
 </member>
 <member name="M:QLNS.MainForm.ReLogin">
  <summary>
@@ -5898,6 +5909,11 @@ QLNS
 <member name="M:QLNS.modPublic.My_LoadImage(System.Windows.Forms.PictureBox,System.Object)">
  <summary>
  Đưa giá trị ảnh đọc từ DB ra pixBox
+ </summary>
+</member>
+<member name="F:QLNS.modVar.UserId">
+ <summary>
+ lấy thêm cho SSO
  </summary>
 </member>
 <member name="F:QLNS.modVar.CAP">

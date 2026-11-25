@@ -74,7 +74,7 @@ Public Class frmHT_Login
 #End Region
 
 #Region "--->Xử lý SSO (WebView2 & Chuỗi API)<---"
-    Private Async Sub InitializeWebView()
+    Private Async Function InitializeWebView() As Task
         Try
             ' Đọc cấu hình từ App.config
             Dim baseUrl As String = ConfigurationManager.AppSettings("SSO_BaseUrl")
@@ -86,7 +86,7 @@ Public Class frmHT_Login
             Dim codeChallenge As String = ConfigurationManager.AppSettings("SSO_CodeChallenge")
             Dim codeChallengeMethod As String = ConfigurationManager.AppSettings("SSO_CodeChallengeMethod")
 
-            ' 1. Khởi động HttpListener để lắng nghe RedirectUri chạy cục bộ (Ví dụ: http://localhost:8080/callback/)
+            ' 1. Khởi động HttpListener để lắng nghe RedirectUri chạy cục bộ
             Dim listener As New HttpListener()
             listener.Prefixes.Add(redirectUri)
             listener.Start()
@@ -96,65 +96,36 @@ Public Class frmHT_Login
 
             Process.Start(New ProcessStartInfo(authUrl) With {.UseShellExecute = True})
 
-            ' 3. Lắng nghe phản hồi từ trình duyệt gửi về qua Local Server một cách bất đồng bộ
+            ' 3. Lắng nghe phản hồi từ trình duyệt gửi về qua Local Server bất đồng bộ
             Dim unused = Task.Run(Async Function()
                                       Try
                                           While listener.IsListening
                                               Dim context As HttpListenerContext = Await listener.GetContextAsync()
                                               Dim requestUrl = context.Request.Url
 
-                                              ' Trả về một trang thông báo nhỏ cho người dùng đóng tab trình duyệt
+                                              ' Trả về trang HTML thông báo thành công cho trình duyệt
                                               Dim htmlContent As String =
-                 "<!DOCTYPE html>" &
-                 "<html>" &
-                 "<head>" &
-                 "    <meta charset='utf-8'>" &
-                 "    <title>Xác thực thành công</title>" &
-                 "    <style>" &
-                 "        body {" &
-                 "            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" &
-                 "            background-color: #f4f6f9;" &
-                 "            display: flex;" &
-                 "            justify-content: center;" &
-                 "            align-items: center;" &
-                 "            height: 100vh;" &
-                 "            margin: 0;" &
-                 "        }" &
-                 "        .card {" &
-                 "            background: #ffffff;" &
-                 "            padding: 40px;" &
-                 "            border-radius: 12px;" &
-                 "            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);" &
-                 "            text-align: center;" &
-                 "            max-width: 400px;" &
-                 "            width: 100%;" &
-                 "        }" &
-                 "        .icon {" &
-                 "            font-size: 50px;" &
-                 "            color: #28a745;" &
-                 "            margin-bottom: 20px;" &
-                 "        }" &
-                 "        h2 {" &
-                 "            color: #0366cc;" &
-                 "            margin-bottom: 10px;" &
-                 "            font-size: 22px;" &
-                 "        }" &
-                 "        p {" &
-                 "            color: #555555;" &
-                 "            font-size: 15px;" &
-                 "            line-height: 1.5;" &
-                 "            margin-top: 0;" &
-                 "        }" &
-                 "    </style>" &
-                 "</head>" &
-                 "<body>" &
-                 "    <div class='card'>" &
-                 "        <div class='icon'>&#10004;</div>" &
-                 "        <h2>Đăng nhập thành công!</h2>" &
-                 "        <p>Hệ thống đã xác thực tài khoản của bạn.<br>Bạn có thể đóng cửa sổ trình duyệt này và quay trở lại ứng dụng.</p>" &
-                 "    </div>" &
-                 "</body>" &
-                 "</html>"
+                  "<!DOCTYPE html>" &
+                  "<html>" &
+                  "<head>" &
+                  "    <meta charset='utf-8'>" &
+                  "    <title>Xác thực thành công</title>" &
+                  "    <style>" &
+                  "        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }" &
+                  "        .card { background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); text-align: center; max-width: 400px; width: 100%; }" &
+                  "        .icon { font-size: 50px; color: #28a745; margin-bottom: 20px; }" &
+                  "        h2 { color: #0366cc; margin-bottom: 10px; font-size: 22px; }" &
+                  "        p { color: #555555; font-size: 15px; line-height: 1.5; margin-top: 0; }" &
+                  "    </style>" &
+                  "</head>" &
+                  "<body>" &
+                  "    <div class='card'>" &
+                  "        <div class='icon'>&#10004;</div>" &
+                  "        <h2>Đăng nhập thành công!</h2>" &
+                  "        <p>Hệ thống đã xác thực tài khoản.<br>Bạn có thể đóng cửa sổ trình duyệt này và quay lại ứng dụng.</p>" &
+                  "    </div>" &
+                  "</body>" &
+                  "</html>"
 
                                               Dim responseBytes = System.Text.Encoding.UTF8.GetBytes(htmlContent)
                                               context.Response.ContentLength64 = responseBytes.Length
@@ -168,11 +139,10 @@ Public Class frmHT_Login
                                               If Not String.IsNullOrEmpty(authorizationCode) Then
                                                   System.Diagnostics.Debug.WriteLine("code: " & authorizationCode)
 
-                                                  ' Gọi API đổi token ngầm
+                                                  ' Thực thi chuỗi các bước gọi API SSO
                                                   Await ExecuteSSOFlowAsync(authorizationCode)
                                               End If
 
-                                              ' Dừng listener sau khi đã nhận được code
                                               listener.Stop()
                                               Exit While
                                           End While
@@ -184,7 +154,7 @@ Public Class frmHT_Login
         Catch ex As Exception
             MessageBox.Show("Không thể mở trình duyệt đăng nhập: " & ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-    End Sub
+    End Function
 
     Private Async Function ExecuteSSOFlowAsync(authorizationCode As String) As Task
         Using client As New HttpClient()
@@ -194,7 +164,7 @@ Public Class frmHT_Login
             If String.IsNullOrEmpty(accessToken) Then
                 Return
             End If
-
+            'System.Diagnostics.Debug.WriteLine("accessToken: " & accessToken)
             ' Bước 3: Lấy thông tin UserInfo
             Dim username As String = Await Step3_GetUserInfo(client, accessToken)
             If Not String.IsNullOrEmpty(username) Then
@@ -261,7 +231,6 @@ Public Class frmHT_Login
         End Try
     End Function
 
-    ' --- BƯỚC 3: Lấy thông tin UserInfo ---
     Private Async Function Step3_GetUserInfo(client As HttpClient, accessToken As String) As Task(Of String)
         Dim baseUrl As String = ConfigurationManager.AppSettings("SSO_BaseUrl")
         Dim userInfoEndpoint As String = $"{baseUrl}/api/v1/oauth2/userinfo"
@@ -271,16 +240,35 @@ Public Class frmHT_Login
             Dim response As HttpResponseMessage = Await client.GetAsync(userInfoEndpoint)
 
             Dim jsonResponse = Await response.Content.ReadAsStringAsync()
-            'System.Diagnostics.Debug.WriteLine("user info: " & jsonResponse)
-
             If Not response.IsSuccessStatusCode Then
                 Return Nothing
             End If
 
             Dim userObj As JObject = JObject.Parse(jsonResponse)
-            Return userObj("preferred_username")?.ToString()
+
+            ' --- BẮT VÀ GÁN DỮ LIỆU CHÍNH XÁC TỪ JSON API ---
+            Dim posCode As String = userObj("pos_code")?.ToString()
+            Dim posName As String = userObj("pos_name")?.ToString()
+            Dim fullName As String = userObj("name")?.ToString()
+            Dim username As String = userObj("preferred_username")?.ToString()
+
+            ' Gán các biến toàn cục dùng chung cho ứng dụng
+            If Not String.IsNullOrEmpty(posCode) Then
+                posCode = posCode
+                Globals.PosCode = posCode
+                DONVI = posCode
+            End If
+
+            TEN_DV_VT = If(posName, String.Empty)
+            gUsername = If(username, String.Empty)
+            UserId = If(username, String.Empty)
+
+            'System.Diagnostics.Debug.WriteLine("Username: " & gUsername)
+            'System.Diagnostics.Debug.WriteLine("DonVi: " & TEN_DV_VT)
+            Return username
 
         Catch ex As Exception
+            System.Diagnostics.Debug.WriteLine("Lỗi Step3: " & ex.Message)
             Return Nothing
         End Try
     End Function
@@ -296,7 +284,6 @@ Public Class frmHT_Login
             Dim response As HttpResponseMessage = Await client.GetAsync(permissionsEndpoint)
 
             Dim jsonResponse = Await response.Content.ReadAsStringAsync()
-            'System.Diagnostics.Debug.WriteLine("menu info: " & jsonResponse)
 
             If Not response.IsSuccessStatusCode Then
                 ' Fallback về hàm cũ nếu lỗi gọi API
@@ -306,21 +293,31 @@ Public Class frmHT_Login
                 Return
             End If
 
-            ' Parse JSON phản hồi từ API theo đúng chuẩn cú pháp VB.NET
+            ' Parse JSON phản hồi từ API theo đúng cấu trúc mảng JSON thực tế
             Dim permObj As JObject = JObject.Parse(jsonResponse)
             Dim rolesArr As JArray = TryCast(permObj("roles"), JArray)
             Dim roleList As New List(Of String)()
 
             If rolesArr IsNot Nothing Then
                 For Each r As JObject In rolesArr
-                    Dim resourcesObj As JObject = TryCast(r("resources"), JObject)
-                    If resourcesObj IsNot Nothing Then
-                        For Each resProp As JProperty In resourcesObj.Properties()
-                            roleList.Add(resProp.Name) ' Thêm resource ID
-                            Dim actionsArr As JArray = TryCast(resProp.Value("actions"), JArray)
+                    ' "resources" là JArray, không phải JObject
+                    Dim resourcesArr As JArray = TryCast(r("resources"), JArray)
+                    If resourcesArr IsNot Nothing Then
+                        For Each res As JObject In resourcesArr
+                            ' Lấy mã code của resource (ví dụ: "230", "224",...)
+                            Dim resCode As String = res("code")?.ToString()
+                            If Not String.IsNullOrEmpty(resCode) Then
+                                roleList.Add(resCode)
+                            End If
+
+                            ' Lấy danh sách actions con bên trong resource
+                            Dim actionsArr As JArray = TryCast(res("actions"), JArray)
                             If actionsArr IsNot Nothing Then
-                                For Each act As JToken In actionsArr
-                                    roleList.Add(act.ToString()) ' Thêm action ID
+                                For Each act As JObject In actionsArr
+                                    Dim actCode As String = act("code")?.ToString()
+                                    If Not String.IsNullOrEmpty(actCode) Then
+                                        roleList.Add(actCode)
+                                    End If
                                 Next
                             End If
                         Next
@@ -339,7 +336,8 @@ Public Class frmHT_Login
             Globals.QuyenQuanLyCN = _Systems.Get_QuyenQuanLyCN(_UserName)
 
         Catch ex As Exception
-            ' Xử lý fallback an toàn
+            ' Xử lý fallback an toàn khi gặp ngoại lệ
+            System.Diagnostics.Debug.WriteLine("Error Step 4: " & ex.Message)
             Globals.Roles = _Systems.GetRoles(_UserName)
             Globals.Group = _Systems.GetGroup(_UserName)
             Globals.QuyenQuanLyCN = _Systems.Get_QuyenQuanLyCN(_UserName)

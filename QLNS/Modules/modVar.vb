@@ -1,5 +1,8 @@
 ﻿Module modVar
-
+    ''' <summary>
+    ''' lấy thêm cho SSO
+    ''' </summary>
+    Public UserId As String = ""
     ''' <summary>
     ''' Hàm lấy giá trị khởi tạo cho các biến dùng chung
     ''' </summary>
@@ -35,7 +38,7 @@
     Public Sub initPublicVar()
         Try
             Dim dbconn As DBAccess = New DBAccess
-
+            'System.Diagnostics.Debug.WriteLine("DONVI bên mod: " & DONVI)
             Dim iRootId As Integer = SoftSqlHelper.GetNumber(String.Format("Select Id_Goc From ChiNhanh Where Ma_So = '{0}' Order by Status Desc, Id_Goc Asc, Id Desc", DONVI), 0)
             Cap_Nd = IIf(iRootId = 0 Or DONVI = "000199", 1, IIf(iRootId = 1, 2, 3))
             BrandNameByUserLogin = SoftSqlHelper.GetString(String.Format("Select Top 1 Ten_Goi From ChiNhanh Where Ma_So = '{0}' Order by Status Desc, Id_Goc Asc, Id Desc", DONVI), "")

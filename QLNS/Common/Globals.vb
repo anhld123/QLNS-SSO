@@ -4,7 +4,10 @@ Imports System.IO
 Public Class Globals
     
     Private _SqlHelper As DBAccess
-
+    ''' <summary>
+    ''' KHai báo thêm biến cho SSO
+    ''' </summary>
+    Public Shared PosCode As String = String.Empty
     ''' <summary>
     ''' Biến lưu tên đăng nhập của thành viên đang thao tác chương trình
     ''' </summary>
